@@ -254,6 +254,13 @@ footer .wrap { display: grid; gap: 6px; }
   .flow .node { min-width: 0; max-width: none; flex: 1 1 0; }
   section.case { break-before: page; }
   body { background: #fff; }
+  .metric-table th, .metric-table td { padding: 7px 12px; }
+  .metric-table td:first-child { white-space: nowrap; }
+  #more { break-before: page; }
+  #side { break-before: page; }
+  .more-item { break-inside: avoid; }
+  header.intro { padding-block: 16px 28px; }
+  .intro .wrap { gap: 16px; }
 }
 </style>
 
@@ -275,7 +282,7 @@ footer .wrap { display: grid; gap: 6px; }
   <div class="wrap">
     <div class="label">Backend Engineer · Fulfillment SaaS</div>
     <h1>김정훈<span>현장의 불편을 시스템으로 푸는 백엔드 개발자</span></h1>
-    <p class="lede">풀필먼트 B2B SaaS에서 4년 6개월 동안 출고·정산·외부 연동을 맡았습니다. 이 페이지는 그중 여섯 가지를 골라 <mark>어떤 문제를 어떤 의도로 풀었고, 무슨 결과를 냈는지</mark>, 그리고 지금이라면 무엇을 다르게 할지 정리한 기록입니다.</p>
+    <p class="lede">풀필먼트 B2B SaaS에서 4년 6개월 동안 출고·정산·외부 연동을 맡았습니다. 이 페이지는 그중 여섯 가지를 골라 어떤 문제를 어떤 의도로 풀었고, 그 결과 회사와 고객에게 무엇이 달라졌는지, 그리고 지금이라면 무엇을 다르게 할지 정리한 기록입니다.</p>
     <div class="facts">
       <div><b>주식회사 콜로세움코퍼레이션</b> · 2021.07 – 2025.12 (4년 6개월)</div>
       <div>월 출고 <b>500만여 건</b> · 셀러 <b>300여 곳</b></div>
@@ -290,18 +297,19 @@ footer .wrap { display: grid; gap: 6px; }
     <h2 id="metrics-title" class="label" style="margin-bottom:12px">숫자로 본 변화</h2>
     <div class="table-scroll">
       <table class="metric-table">
-        <thead><tr><th scope="col">항목</th><th scope="col">변화</th><th scope="col">측정 기준</th></tr></thead>
+        <thead><tr><th scope="col">항목</th><th scope="col">변화</th><th scope="col">회사에 생긴 변화</th></tr></thead>
         <tbody>
-          <tr><td>정산 조회 쿼리</td><td class="num">30s → 3ms</td><td>가장 무거웠던 단일 쿼리 · 대상 테이블 규모 100만–1억 row</td></tr>
-          <tr><td>정산 프로시저</td><td class="num">10분 → 1분 이내</td><td>단일 실행 처리 시간</td></tr>
-          <tr><td>연동 관련 셀러 문의</td><td class="num">월 50 → 10건 (80% 감소)</td><td>월 셀러 문의 건수</td></tr>
-          <tr><td>운영 요청</td><td class="num">월 90 → 40건 (약 56% 감소)</td><td>개발팀에 들어오던 건수</td></tr>
-          <tr><td>로그 수집량</td><td class="num">월 약 1,000만 → 약 10만 건</td><td>Datadog 월 수집 건수</td></tr>
-          <tr><td>대용량 리포트</td><td class="num">최대 100만 행</td><td>엑셀 행 기준, OOM 없음</td></tr>
+          <tr><td>운영 요청</td><td class="num">월 90 → 40건<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">건당 처리 약 1시간 → 5분 내외</span></td><td>운영팀이 반복 요청을 직접 처리. 개발팀 대응 시간 월 약 90 → 3시간(환산 추정)</td></tr>
+          <tr><td>연동 관련 셀러 문의</td><td class="num">월 50 → 10건<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">건당 대응 약 1시간 → 10분 내외</span></td><td>셀러가 주문·송장 누락을 먼저 발견해 문의하는 일 80% 감소. 대응 시간 월 약 50 → 2시간(환산 추정)</td></tr>
+          <tr><td>해외 출고</td><td class="num">미활용 → 실사용 전환<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">입력 단계 검증 주도</span></td><td>실사용 전환 지원. 이후 월 1만여 건 규모로 운영(국가 확대는 회사 결정)</td></tr>
+          <tr><td>대용량 리포트</td><td class="num">최대 100만 행<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">엑셀 행 기준, OOM 없음</span></td><td>개발팀이 추출해 주던 데이터를 운영자·셀러가 직접 출력</td></tr>
+          <tr><td>로그 수집량</td><td class="num">월 약 1,000만 → 10만 건<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">Datadog 월 수집 건수</span></td><td>Datadog 로그 비용 50% 감소, traceId로 요청 추적</td></tr>
+          <tr><td>브랜드별 정산</td><td class="num">셀러 단위 → 브랜드 단위<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">정산서 발행 단위</span></td><td>30여 개 브랜드가 브랜드별 정산서를 받음</td></tr>
+          <tr><td>정산 프로시저·쿼리</td><td class="num">단일 실행 10분 → 1분 이내<span style="display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--step--1);color:var(--ink-2);white-space:normal">가장 느렸던 단일 조회 30s → 3ms</span></td><td>운영자 대기 부담 감소, MySQL 8.0 전환</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">회사 코드는 옮기지 않았습니다. 구조는 다이어그램으로 그렸고, 코드 블록은 모두 흐름을 설명하려고 새로 쓴 개념 예시입니다. 내부 클래스명·테이블명·상태 코드는 역할 이름으로 바꿨습니다.</p>
+    <p class="note">대응 시간은 월 건수 × 건당 대표 처리시간으로 환산한 추정치입니다. 회사 코드는 옮기지 않았고, 코드 블록은 흐름을 설명하려고 새로 쓴 개념 예시입니다(내부 클래스명·테이블명은 역할 이름으로 바꿈).</p>
   </div>
 </section>
 
@@ -341,7 +349,7 @@ footer .wrap { display: grid; gap: 6px; }
         <div class="layer"><div>STRATEGY</div><div><span class="unit">유형별 전략</span> 리포트 유형별 컬럼·정렬</div></div>
         <div class="layer hot"><div>WRITE</div><div><span class="unit">SXSSF</span><span class="unit">행 윈도 100</span> 스트리밍 쓰기</div></div>
       </div>
-      <figcaption>조회·조립·검증·쓰기를 계층으로 나눴습니다. 조회는 1,000건 단위 청크로, 쓰기는 SXSSF로 메모리에 일정 행만 두고, 새 리포트 유형은 전략을 추가해 붙입니다.</figcaption>
+      <figcaption>조회·조립·검증·쓰기를 계층으로 나눴습니다. 조회는 1,000건 단위 청크로, 쓰기는 SXSSF로 메모리에 일정 행만 두고, 기존 생성 흐름을 유지하며 유형별 전략을 추가할 수 있게 구성했습니다.</figcaption>
     </figure>
 
     <div class="block">
@@ -357,7 +365,7 @@ footer .wrap { display: grid; gap: 6px; }
     </div>
 
     <div class="block">
-      <h3><span class="label">AI와 협업한 방식</span>제안은 AI가, 판단과 검증은 제가</h3>
+      <h3><span class="label">AI와 협업한 방식</span>AI가 낸 대안 중 기존 구조에 맞는 것만 골라 반영</h3>
       <ol>
         <li><b>요구사항 구조화</b>: 기획서를 API·DTO·검증·테스트 단위로 나눴습니다.</li>
         <li><b>대안 비교</b>: SXSSF의 flush·임시 파일 관리, 청크 단위 조회, HTTP 스트리밍 응답, ECS 요청 시간 제한을 놓고 장단점을 따졌습니다. 그중 SXSSF 스트리밍 쓰기와 청크 단위 조회를 적용했습니다.</li>
@@ -369,7 +377,7 @@ footer .wrap { display: grid; gap: 6px; }
 
     <div class="result">
       <span class="big">100만 행</span>
-      <p>엑셀 행 기준 최대 100만 행 리포트를 OOM 없이 운영에 내놓았습니다.</p>
+      <p>개발팀이 따로 추출해 주던 대량 데이터를, 운영자와 셀러가 최대 100만 행까지 OOM 없이 직접 출력하게 됐습니다.</p>
       <span class="basis">기준: 엑셀 행 수</span>
     </div>
 
@@ -403,7 +411,7 @@ footer .wrap { display: grid; gap: 6px; }
     </div>
 
     <div class="block">
-      <h3><span class="label">목표</span>패치 대신, 실패가 상태별로 처리되는 구조</h3>
+      <h3><span class="label">목표</span>실패가 상태별로 처리되는 구조</h3>
       <p>같은 증상에 패치를 덧대지 않고, 실패 건이 사람 손을 거치지 않고 상태별로 처리되게 하는 것이 목표였습니다. 연동사가 늘어도 같은 흐름에 끼워 넣을 수 있어야 했습니다.</p>
     </div>
 
@@ -436,8 +444,8 @@ footer .wrap { display: grid; gap: 6px; }
 
     <div class="result">
       <span class="big">50 → 10건</span>
-      <p>실패 건이 상태별로 자동 처리되면서, 연동 관련 셀러 문의가 크게 줄었습니다.</p>
-      <span class="basis">기준: 월 셀러 문의 건수</span>
+      <p>실패 건이 상태별로 자동 처리되면서 셀러가 누락을 먼저 발견해 문의하는 일이 80% 줄었습니다. 월 문의 건수와 건당 대표 대응 시간(약 1시간 → 10분 내외)으로 환산하면, 대응 부담은 월 약 50시간에서 약 2시간으로 줄어든 것으로 추정됩니다.</p>
+      <span class="basis">기준: 월 셀러 문의 건수 · 대응 시간은 월 문의 건수 × 건당 대표 대응 시간으로 환산한 추정치</span>
     </div>
 
     <div class="retro">
@@ -464,7 +472,7 @@ footer .wrap { display: grid; gap: 6px; }
 
     <div class="block">
       <h3><span class="label">문제</span>정산 한 번에 10분, 그동안 다른 운영자는 기다렸습니다</h3>
-      <p>정산 프로시저는 한 번 실행에 최장 10분이 걸렸습니다. 순차 처리 구조라 그동안 다른 운영자는 정산을 진행할 수 없었습니다. 가장 무거운 조회는 100만–1억 row 규모의 테이블 여러 개를 JOIN하는 쿼리로, 30초가 걸렸습니다.</p>
+      <p>정산 프로시저는 한 번 실행에 최장 10분이 걸렸습니다. 순차 처리 구조라 그동안 다른 운영자는 정산을 진행할 수 없었습니다. 가장 느렸던 조회는 100만–1억 row 규모의 테이블 여러 개를 JOIN하는 쿼리로, 30초가 걸렸습니다.</p>
     </div>
 
     <div class="block">
@@ -518,7 +526,7 @@ key  : 복합 인덱스</pre>
 
     <div class="result">
       <span class="big">30s → 3ms</span>
-      <p>가장 무거웠던 단일 쿼리가 30초에서 3ms로, 정산 프로시저 단일 실행이 최장 10분에서 1분 이내로 줄었습니다. 순차 처리 구조는 유지했지만, 단일 실행 시간을 줄여 다른 운영자의 정산 대기 부담을 낮췄습니다.</p>
+      <p>가장 느렸던 단일 조회 쿼리가 30초에서 3ms로, 정산 프로시저 단일 실행이 최장 10분에서 1분 이내로 줄었습니다. 순차 처리 구조는 유지했지만, 단일 실행 시간을 줄여 다른 운영자의 정산 대기 부담을 낮췄습니다.</p>
       <span class="basis">기준: 30s → 3ms는 MySQL 8.0에서 복합 인덱스 적용 전후 같은 쿼리의 실행 시간 · 10분 → 1분은 프로시저 단일 실행 처리 시간(인덱스·쿼리 개선 효과)</span>
     </div>
 
@@ -551,8 +559,8 @@ key  : 복합 인덱스</pre>
     </div>
 
     <div class="block">
-      <h3><span class="label">목표</span>오류는 창고가 아니라 입력하는 순간에</h3>
-      <p>오류를 창고가 아니라 셀러가 입력하는 단계에서 잡아, 이미 있던 해외 출고 기능을 실제로 쓸 수 있게 만드는 것이 목표였습니다.</p>
+      <h3><span class="label">목표</span>셀러가 입력하는 순간에 오류 잡기</h3>
+      <p>주소·이름 오류를 셀러가 입력하는 단계에서 잡아, 이미 있던 해외 출고 기능을 실제로 쓸 수 있게 만드는 것이 목표였습니다.</p>
     </div>
 
     <figure class="diagram">
@@ -596,8 +604,8 @@ key  : 복합 인덱스</pre>
     </div>
 
     <div class="result">
-      <span class="big">입력 단계 차단</span>
-      <p>주소·이름 형식 오류를 출고 전, 셀러가 업로드하는 단계에서 걸러내게 됐습니다. 입력 검증을 갖춘 뒤 해외 출고가 실제 운영에 쓰이기 시작했고, 이후 회사는 10여 개국으로 해외 배송을 넓혔습니다.</p>
+      <span class="big">실사용 전환</span>
+      <p>주소·이름 형식 오류를 출고 전, 셀러가 업로드하는 단계에서 걸러내게 됐습니다. 입력 검증을 갖춘 뒤 해외 출고가 실제로 쓰이기 시작했고, 이후 해외 출고는 월 1만여 건 규모로 운영됐으며 회사는 10여 개국으로 배송을 넓혔습니다.</p>
       <span class="basis">국가 확대는 회사가 진행했고, 저는 입력 단계 검증을 주도했습니다.</span>
     </div>
 
@@ -615,7 +623,7 @@ key  : 복합 인덱스</pre>
       <div>
         <div class="label">Case · 관측성</div>
         <h2 id="logging-title">4개 서버 로깅을 Datadog 기준으로 개편</h2>
-        <p class="sub">모든 메서드에 남기던 로그를, 요청 하나를 따라갈 수 있는 로그로 바꿨습니다.</p>
+        <p class="sub">모든 메서드에 남기던 로그를 걷어내고, 요청 하나의 흐름을 traceId로 따라갈 수 있게 바꿨습니다.</p>
       </div>
       <div class="meta"><div><b>2024.06 – 2024.10</b></div><div>역할 <b>담당</b></div></div>
       <div class="tickets">
@@ -630,7 +638,7 @@ key  : 복합 인덱스</pre>
     </div>
 
     <div class="block">
-      <h3><span class="label">목표</span>많이 남기는 로그가 아니라 따라갈 수 있는 로그</h3>
+      <h3><span class="label">목표</span>요청 하나를 끝까지 따라갈 수 있는 로그</h3>
       <p>웹·배치·택배사 연동·인터페이스 4개 서버의 로그를 Datadog에서 검색할 수 있게 하고, 장애가 나면 요청 하나의 흐름을 따라갈 수 있게 만드는 것이 목표였습니다.</p>
     </div>
 
@@ -674,8 +682,8 @@ MDC.put("traceId", UUID)
 
     <div class="result">
       <span class="big">1,000만 → 10만</span>
-      <p>전 메서드 로깅을 걷어내 수집량이 크게 줄었고, 장애가 나면 traceId 하나로 그 요청의 흐름을 따라갈 수 있게 됐습니다.</p>
-      <span class="basis">기준: Datadog 월 로그 수집 건수 (약)</span>
+      <p>전 메서드 로깅을 걷어내 수집량이 크게 줄었고 Datadog 로그 비용도 50% 줄었습니다. 장애가 나면 traceId 하나로 그 요청의 흐름을 따라갈 수 있게 됐습니다.</p>
+      <span class="basis">기준: Datadog 월 로그 수집 건수 (약) · 비용은 개편 전후 월 로그 비용</span>
     </div>
 
     <div class="retro">
@@ -777,12 +785,12 @@ UPDATE out_order SET status = '취소'
   <div class="wrap">
     <h2 id="more-title">그 밖의 작업</h2>
     <div class="more-grid">
-      <div class="more-item"><span class="mono">정산 · 2024.06 – 2025.06</span><h3>브랜드별 정산서와 로직 이관</h3><p>브랜드 단위 정산에 필요한 상품 브랜드 관리를 만들고, 브랜드별 정산서의 생성 가능 여부·금액 검증과 보관료·할인 반영, 확정·회수 API를 개발했습니다. 정산 프로시저를 애플리케이션으로 옮기며 택배 금액 계산 로직을 분리해 단위 테스트로 검증했습니다.</p></div>
-      <div class="more-item"><span class="mono">운영 · 2022.09 – 2023.08</span><h3>운영 요청 줄이기</h3><p>운영팀과 물류 현장을 인터뷰해 요청을 반복·일회성·기능 부재로 나눴습니다. 반복 요청은 운영자 전용 API로 넘겨 월 90 → 40건으로 줄였습니다.</p></div>
+      <div class="more-item"><span class="mono">정산 · 2024.06 – 2025.06</span><h3>브랜드별 정산서와 로직 이관</h3><p>브랜드 단위 정산에 필요한 상품 브랜드 관리를 만들고, 브랜드별 정산서의 생성 가능 여부·금액 검증과 보관료·할인 반영, 확정·회수 API를 개발했습니다. 30여 개 브랜드가 브랜드별 정산서를 받게 됐습니다. 정산 프로시저를 애플리케이션으로 옮기며 택배 금액 계산 로직을 분리해 단위 테스트로 검증했습니다.</p></div>
+      <div class="more-item"><span class="mono">운영 · 2022.09 – 2023.08</span><h3>운영 요청 줄이기</h3><p>운영팀과 물류 현장을 인터뷰해 요청을 반복·일회성·기능 부재로 나눴습니다. 반복 요청은 운영자 전용 API로 넘겨 월 90 → 40건으로 줄였고, 건당 처리도 1시간에서 5분 내외가 되어 개발팀 대응 시간은 월 약 90시간에서 3시간 안팎으로 줄었습니다(건수 × 건당 대표 처리시간 환산 추정).</p></div>
       <div class="more-item"><span class="mono">반품 · 2022.05 – 2025.09</span><h3>반품 전체 흐름</h3><p>셀러 신청부터 창고 승인·처리까지 화면(JSP 5개)과 백엔드를 직접 개발했고(2022.05–07), 2025.09에 REST API로 전환했습니다.</p></div>
       <div class="more-item"><span class="mono">재고 · 2023.04 – 2024.08</span><h3>로케이션과 모바일 피킹</h3><p>로케이션 등록과 재고 이동, 모바일 피킹 바코드 스캔, 피킹지시서, 입출고 전 경로 trace log를 만들었습니다.</p></div>
       <div class="more-item"><span class="mono">자동화 · 2024.01 – 2025.11</span><h3>운영 자동화 배치</h3><p>택배 연동 오류 Slack 알림(10분 주기), 월간 신규 셀러 리포트, 송장 중복 정리, 센터 마감 정책에 맞춘 출고 완료 배치.</p></div>
-      <div class="more-item"><span class="mono">협업 · 2023.03 – 2025.11</span><h3>테스트와 문서</h3><p>팀 테스트 도입 초기부터 기능과 함께 테스트를 작성했고, 2025년에는 신규 테스트 파일 30개를 더했습니다. Swagger 가이드와 사내 API Convention을 정리했습니다.</p></div>
+      <div class="more-item"><span class="mono">협업 · 2023.03 – 2025.11</span><h3>테스트와 문서</h3><p>팀 테스트 도입 초기부터 정산 계산, 해외 주소·이름 검증기, 리포트 계층 등 기능과 함께 테스트를 작성했습니다. Swagger 가이드와 사내 API Convention을 정리했습니다.</p></div>
     </div>
   </div>
 </section>
@@ -792,8 +800,8 @@ UPDATE out_order SET status = '취소'
   <div class="wrap">
     <h2 id="side-title">개인 프로젝트 · 도라움</h2>
     <div class="block">
-      <h3><span class="label">2026 · 1인 · Kotlin · Spring Boot 3 · 미출시</span>AI가 만든 근거를 그대로 믿지 않는 장치</h3>
-      <p>마신 뒤 기록하는 도구가 아니라, 사기 전에 고르는 데 쓰는 커피 취향 추천 서비스를 AI와 함께 혼자 기획·개발하고 있습니다. 로그인과 커피 데이터 입력이 동작하고, 분석 기능을 개발하고 있습니다.</p>
+      <h3><span class="label">2026.06 – 현재 · 1인 · Kotlin · Spring Boot 3 · 미출시</span>AI가 만든 근거를 그대로 믿지 않는 장치</h3>
+      <p>원두를 사기 전에 내 취향에 맞는지 고를 수 있게 돕는 커피 취향 기록·추천 서비스를 AI와 함께 혼자 기획·개발하고 있습니다. 로그인과 커피 데이터 입력이 동작하고, 분석 기능을 개발하고 있습니다.</p>
       <p>작업 중 AI가 요약 과정에서 실제 근거를 그럴듯한 인용으로 바꿔치기한 일이 있었습니다. 5점 척도를 고른 근거로 인용된 논문이 실제로는 7점 척도를 지지했습니다.</p>
       <ul>
         <li>요약표는 직접 쓰지 않고, 근거에 붙인 ID에서 생성합니다.</li>
